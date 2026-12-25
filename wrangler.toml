@@ -18,8 +18,8 @@ ALLOWED_ORIGIN = "*"
 # Then replace database_id below with the returned UUID.
 [[d1_databases]]
 binding = "DB"
-database_name = "onestop-family-db"
-database_id = "3961394d-bb66-4d0b-914f-d846dadaf606"
+database_name = "onestop-family"
+database_id = "a2a1c863-28cd-4663-845c-4f41bd308dff"
 migrations_dir = "migrations"
 
 [observability]
