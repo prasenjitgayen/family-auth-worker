@@ -1,0 +1,26 @@
+name = "family-auth-worker"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Non-secret configuration. Set production JWT_SECRET via:
+#   wrangler secret put JWT_SECRET
+# For local development, copy .dev.vars.example to .dev.vars
+[vars]
+ACCESS_TTL_SECONDS = "900"         # 15 minutes
+REFRESH_TTL_SECONDS = "2592000"    # 30 days
+INVITE_TTL_HOURS = "168"           # 7 days
+PBKDF2_ITERATIONS = "100000"
+MAX_ACTIVE_SESSIONS = "5"
+ALLOWED_ORIGIN = "*"
+
+# Create the Cloudflare D1 database once with:
+#   npx wrangler d1 create onestop-family
+# Then replace database_id below with the returned UUID.
+[[d1_databases]]
+binding = "DB"
+database_name = "onestop-family-db"
+database_id = "3961394d-bb66-4d0b-914f-d846dadaf606"
+migrations_dir = "migrations"
+
+[observability]
+enabled = true

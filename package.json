@@ -1,0 +1,20 @@
+{
+  "name": "family-auth-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker + D1 backend for OneStop family hub (Auth, Finance, Grocery, Health, Tours)",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute onestop-family --file=./schema.sql --remote",
+    "db:init:local": "wrangler d1 execute onestop-family --file=./schema.sql --local",
+    "db:migrate": "wrangler d1 migrations apply onestop-family --remote",
+    "db:migrate:local": "wrangler d1 migrations apply onestop-family --local",
+    "tail": "wrangler tail",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
